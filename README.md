@@ -1,2 +1,29 @@
-# latin-roadmap
-Ecclesiastical Latin learning roadmap — Traditional Latin Mass, Vulgate, and Summa Theologiae
+# Latin Roadmap
+
+A static study page for Ecclesiastical Latin from December 2026 through September 2028. The first aim is to follow the Traditional Latin Mass (1962 Missal) in Latin without a missal supplement. The later aim is to read the Clementine Vulgate, and then individual articles of the *Summa Theologiae*, with a dictionary. The page is one document with six sections — Overview, Plan, Mass & Prayers, Resources, TLM Without a Supplement, and Vulgate & Summa — opened from a menu. The address hash is the section (`#plan`, `#prayers`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks and study notes are stored separately under the key `joyce-latin-roadmap-v1`. There are 30 milestones: 25 language items (`p0a` to `p4e`) and 5 Mass items (`tlm1` to `tlm5`).
+
+## Local view
+
+```bash
+python3 -m http.server 4173
+```
+
+Open `http://127.0.0.1:4173/`.
+
+## Pages
+
+Published at [https://gojohn-1-1.github.io/latin-roadmap/](https://gojohn-1-1.github.io/latin-roadmap/). `.github/workflows/pages.yml` deploys on pushes to `main`. The Pages source is GitHub Actions.
+
+## Brand
+
+Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft. The header brand row uses the white primary logo. The menu bar uses the white crest with a wheat bar beside the section name. Licenses are in `assets/fonts/`.
+
+The palette is the classic Joyce set: maroon `#5E1A2B`, oxblood `#3E0F1B`, wheat `#E2C98E`, powder neon `#7FDDFF` (the takeaway label and the today pin only), parchment `#F7F1E6`, and cream `#FFFDF8`. Muted text is `#6A5C54`.
+
+## Audio
+
+The clips in `assets/audio/` are an Italian neural voice (Microsoft Edge text-to-speech, it-IT-DiegoNeural) reading Latin spelled out in Italian letters to approximate Ecclesiastical pronunciation, pitched down one semitone. It is not a Latin speaker and does not chant. Use it as a rough guide. The words of consecration are not recorded.
+
+## Sources
+
+Mass responses were checked on December 12, 2026 against Latin Wikisource, [Ordinarium missae (1962)](https://la.wikisource.org/wiki/Ordinarium_miss%C3%A6_(1962)), latinmasspropers.com, and the traditional Missal wording. John 1:1–5 is the Clementine Vulgate at [DRBO](https://www.drbo.org/lvb/chapter/50001.htm), with the Douay-Rheims English. The Summa specimen is Corpus Thomisticum, [Summa I, q. 2](https://www.corpusthomisticum.org/sth1002.html), with the English Dominican translation at [New Advent](https://www.newadvent.org/summa/1002.htm). Book and tool links are listed on the Resources section, each checked the same day except Divinum Officium, which did not answer an automated request and is marked unverified.
