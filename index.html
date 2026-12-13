@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5e1a2b">
+  <meta name="theme-color" content="#6e1a2a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="A Latin study plan from December 2026: the Traditional Latin Mass without a missal supplement, then the Vulgate and the Summa Theologiae.">
@@ -18,7 +18,10 @@
     <div class="header-main">
       <div class="wrap brand">
         <img src="assets/marks/logo-header.svg" width="7163" height="2108" alt="Joyce crest and wordmark">
-        <h1>Latin Roadmap</h1>
+        <div class="brand-title">
+          <h1>Latin Roadmap</h1>
+          <span class="brand-laurel" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
     <div class="banner-rule" role="presentation"></div>
@@ -111,12 +114,16 @@
             </div>
             <div class="now-rings">
               <div class="ring" id="phase-ring" role="img" aria-label="0 of 6 milestones in this phase">
-                <div class="ring-face">
-                  <svg viewBox="0 0 36 36" aria-hidden="true">
-                    <circle class="ring-track" cx="18" cy="18" r="15"></circle>
-                    <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
-                  </svg>
-                  <span class="ring-num" id="phase-done">0</span>
+                <div class="ring-wreath">
+                  <span class="wreath-slot" aria-hidden="true"><span class="wreath-sprig"></span></span>
+                  <div class="ring-face">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <circle class="ring-track" cx="18" cy="18" r="15"></circle>
+                      <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
+                    </svg>
+                    <span class="ring-num" id="phase-done">0</span>
+                  </div>
+                  <span class="wreath-slot wreath-slot-right" aria-hidden="true"><span class="wreath-sprig"></span></span>
                 </div>
                 <p class="ring-of">of <span id="phase-total">6</span></p>
                 <p class="ring-cap">This phase</p>
@@ -141,11 +148,11 @@
             <h2 class="dash-label" id="phases-label">Phases</h2>
             <div class="track-scroll">
               <div class="track" id="phase-track">
-                <a href="#phase-0" data-phase-link="0">Foundations</a>
-                <a href="#phase-1" data-phase-link="1">Verbs</a>
-                <a href="#phase-2" data-phase-link="2">Propers</a>
-                <a href="#phase-3" data-phase-link="3">Vulgate</a>
-                <a href="#phase-4" data-phase-link="4">Aquinas</a>
+                <a href="#phase-0" data-phase-link="0"><span class="phase-num" aria-hidden="true">0</span><span class="phase-word">Foundations</span></a>
+                <a href="#phase-1" data-phase-link="1"><span class="phase-num" aria-hidden="true">I</span><span class="phase-word">Verbs</span></a>
+                <a href="#phase-2" data-phase-link="2"><span class="phase-num" aria-hidden="true">II</span><span class="phase-word">Propers</span></a>
+                <a href="#phase-3" data-phase-link="3"><span class="phase-num" aria-hidden="true">III</span><span class="phase-word">Vulgate</span></a>
+                <a href="#phase-4" data-phase-link="4"><span class="phase-num" aria-hidden="true">IV</span><span class="phase-word">Aquinas</span></a>
                 <span class="today-pin" id="today-pin" role="img" aria-label="Today" hidden></span>
               </div>
             </div>
@@ -222,6 +229,7 @@
           </aside>
 
           <div class="ref-divider">
+            <div class="ornament" aria-hidden="true"></div>
             <h2 class="dash-label">Plan Reference</h2>
           </div>
 
@@ -290,11 +298,11 @@
           <p class="plan-progress" id="plan-progress">0 of 30 done</p>
           <p class="dash-label">Jump to a phase</p>
           <div class="phase-switch" role="group" aria-label="Jump to a phase">
-            <button type="button" data-phase="0">0 · Foundations</button>
-            <button type="button" data-phase="1">1 · Verbs &amp; Ordinary</button>
-            <button type="button" data-phase="2">2 · Subjunctive &amp; Propers</button>
-            <button type="button" data-phase="3">3 · Vulgate</button>
-            <button type="button" data-phase="4">4 · Aquinas</button>
+            <button type="button" data-phase="0" aria-label="Phase 0, Foundations"><span class="phase-num" aria-hidden="true">0</span> Foundations</button>
+            <button type="button" data-phase="1" aria-label="Phase 1, Verbs and Ordinary"><span class="phase-num" aria-hidden="true">I</span> Verbs &amp; Ordinary</button>
+            <button type="button" data-phase="2" aria-label="Phase 2, Subjunctive and Propers"><span class="phase-num" aria-hidden="true">II</span> Subjunctive &amp; Propers</button>
+            <button type="button" data-phase="3" aria-label="Phase 3, Vulgate"><span class="phase-num" aria-hidden="true">III</span> Vulgate</button>
+            <button type="button" data-phase="4" aria-label="Phase 4, Aquinas"><span class="phase-num" aria-hidden="true">IV</span> Aquinas</button>
           </div>
           <div class="mile-filter-block">
             <p class="dash-label">Show</p>
@@ -331,11 +339,11 @@
                 <tr><th>Phase</th><th>Dates</th><th>Weeks</th><th>Level</th><th>Content</th></tr>
               </thead>
               <tbody>
-                <tr><td>0 Foundations</td><td>12/14/26 – 01/24/27</td><td>6</td><td>Level 0 to Level 1</td><td>Pronunciation, the six cases, and the Pater Noster, Ave Maria, and Gloria Patri. Follow the Prayers at the Foot of the Altar from the Latin alone.</td></tr>
-                <tr><td>1 Verbs &amp; Ordinary</td><td>01/25/27 – 04/18/27</td><td>12</td><td>Level 1</td><td>The four conjugations, pronouns, and prepositions. Read the Ordinary and the Roman Canon, listing unknown words.</td></tr>
-                <tr><td>2 Subjunctive &amp; Propers</td><td>04/19/27 – 09/12/27</td><td>21</td><td>Level 2</td><td>Subjunctive, participles, and the five-part Collect. Follow Ordinary and Propers with the English column covered.</td></tr>
-                <tr><td>3 Vulgate</td><td>09/13/27 – 03/26/28</td><td>28</td><td>Level 3</td><td>John, Mark, selected Psalms, and Philippians, with a dictionary. Compare Epistle and Gospel with the Missal.</td></tr>
-                <tr><td>4 Aquinas</td><td>03/27/28 – 09/24/28</td><td>26</td><td>Level 4</td><td>The parts of an article, then Summa I, qq. 1–3, and one Eucharistic article, with a dictionary.</td></tr>
+                <tr><td><span class="phase-roman" aria-hidden="true">0</span><span class="visually-hidden">0</span> Foundations</td><td>12/14/26 – 01/24/27</td><td>6</td><td>Level 0 to Level 1</td><td>Pronunciation, the six cases, and the Pater Noster, Ave Maria, and Gloria Patri. Follow the Prayers at the Foot of the Altar from the Latin alone.</td></tr>
+                <tr><td><span class="phase-roman" aria-hidden="true">I</span><span class="visually-hidden">1</span> Verbs &amp; Ordinary</td><td>01/25/27 – 04/18/27</td><td>12</td><td>Level 1</td><td>The four conjugations, pronouns, and prepositions. Read the Ordinary and the Roman Canon, listing unknown words.</td></tr>
+                <tr><td><span class="phase-roman" aria-hidden="true">II</span><span class="visually-hidden">2</span> Subjunctive &amp; Propers</td><td>04/19/27 – 09/12/27</td><td>21</td><td>Level 2</td><td>Subjunctive, participles, and the five-part Collect. Follow Ordinary and Propers with the English column covered.</td></tr>
+                <tr><td><span class="phase-roman" aria-hidden="true">III</span><span class="visually-hidden">3</span> Vulgate</td><td>09/13/27 – 03/26/28</td><td>28</td><td>Level 3</td><td>John, Mark, selected Psalms, and Philippians, with a dictionary. Compare Epistle and Gospel with the Missal.</td></tr>
+                <tr><td><span class="phase-roman" aria-hidden="true">IV</span><span class="visually-hidden">4</span> Aquinas</td><td>03/27/28 – 09/24/28</td><td>26</td><td>Level 4</td><td>The parts of an article, then Summa I, qq. 1–3, and one Eucharistic article, with a dictionary.</td></tr>
               </tbody>
             </table>
           </div>
@@ -458,6 +466,8 @@
           </div>
         </details>
 
+        <div class="ornament" aria-hidden="true"></div>
+
         <details class="fold" id="faith">
           <summary><span class="sec-head"><h2>Prayer Texts</h2></span></summary>
           <div class="audio-bar">
@@ -563,7 +573,7 @@
                     <p class="prayer-en-name">Hail, Holy Queen</p>
                   </div>
                 </div>
-                <p class="phase-mark">Phase 1</p>
+                <p class="phase-mark"><span aria-hidden="true">Phase I</span><span class="visually-hidden">Phase 1</span></p>
               </header>
               <div class="prayer-verse" lang="la">
                 <p>Salve, Regina, mater misericordiae, vita, dulcedo, et spes nostra, salve.</p>
@@ -595,7 +605,7 @@
                     <p class="prayer-en-name">Soul of Christ</p>
                   </div>
                 </div>
-                <p class="phase-mark">Phase 1</p>
+                <p class="phase-mark"><span aria-hidden="true">Phase I</span><span class="visually-hidden">Phase 1</span></p>
               </header>
               <div class="prayer-verse" lang="la">
                 <p>Anima Christi, sanctifica me.</p>
@@ -630,6 +640,8 @@
             </article>
           </div>
         </details>
+
+        <div class="ornament" aria-hidden="true"></div>
 
         <details class="fold start-closed" id="reference">
           <summary><span class="sec-head"><h2>Pronunciation &amp; Grammar</h2></span></summary>
@@ -849,6 +861,8 @@
           </div>
         </section>
 
+        <div class="ornament" aria-hidden="true"></div>
+
         <section id="tlm-vocab" aria-labelledby="tlm-vocab-title">
           <h2 id="tlm-vocab-title">Mass Vocabulary</h2>
           <p>Forty-four starting words. The senses are the ordinary dictionary meanings. Confirm a disputed word in Logeion. The January 24, 2027 check asks for 150 Mass words; this list is the start of that set.</p>
@@ -907,6 +921,8 @@
           </div>
         </section>
 
+        <div class="ornament" aria-hidden="true"></div>
+
         <section id="tlm-protocol" aria-labelledby="tlm-protocol-title">
           <h2 id="tlm-protocol-title">Sunday Protocol</h2>
           <ol class="seq">
@@ -917,6 +933,8 @@
             <li><strong>Rule.</strong> Do not flip to English during Mass in the covered stage. After Mass, check.</li>
           </ol>
         </section>
+
+        <div class="ornament" aria-hidden="true"></div>
 
         <section id="tlm-tracked" aria-labelledby="tlm-tracked-title">
           <h2 id="tlm-tracked-title">Tracked Items</h2>
@@ -939,6 +957,8 @@
             </div>
           </div>
         </aside>
+
+        <div class="ornament" aria-hidden="true"></div>
 
         <section id="specimens" aria-labelledby="specimens-title">
           <h2 id="specimens-title">Reading Specimens</h2>
@@ -1037,6 +1057,8 @@
           </article>
         </section>
 
+        <div class="ornament" aria-hidden="true"></div>
+
         <section id="scholastic" aria-labelledby="scholastic-title">
           <h2 id="scholastic-title">Scholastic Cheat Sheet</h2>
           <p>Glosses are the ordinary senses. Confirm a disputed term in Deferrari or Logeion. Nothing here measures how much of Aquinas a word list covers.</p>
@@ -1087,6 +1109,7 @@
 
       <p class="source-note">Audio: an Italian neural voice (Microsoft Edge text-to-speech, it-IT-DiegoNeural) reading Latin spelled out in Italian letters to approximate Ecclesiastical pronunciation, pitched down one semitone. It is not a Latin speaker and does not chant. Mass texts checked December 12, 2026 against Latin Wikisource, latinmasspropers.com, and DRBO. Summa text: Corpus Thomisticum. English Summa: New Advent, English Dominican Province. John 1:1–5: Clementine Vulgate and Douay-Rheims at DRBO. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its DejaVu license.</p>
       <footer class="site-footer">
+        <div class="ornament" aria-hidden="true"></div>
         <p>Latin Roadmap</p>
       </footer>
     </main>
