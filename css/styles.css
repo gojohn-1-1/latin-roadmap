@@ -196,17 +196,6 @@ a:hover { color: var(--depth); }
   min-width: 0;
 }
 
-.brand-laurel {
-  display: block;
-  width: 5rem;
-  height: 1.55rem;
-  margin-top: 0.18rem;
-  background-color: var(--wheat);
-  -webkit-mask: url("../assets/marks/laurel-sprig.svg") right center / contain no-repeat;
-  mask: url("../assets/marks/laurel-sprig.svg") right center / contain no-repeat;
-  mask-mode: alpha;
-}
-
 .kicker,
 .label {
   margin: 0;
@@ -431,21 +420,6 @@ p { margin: 0.75rem 0; }
   border: 1px solid var(--wheat);
   border-left: 0;
   pointer-events: none;
-}
-
-.takeaway::after,
-.level-callout::after {
-  content: "";
-  position: absolute;
-  top: 0.26rem;
-  right: 0.32rem;
-  width: 1.9rem;
-  height: 0.82rem;
-  background: var(--wheat);
-  pointer-events: none;
-  -webkit-mask: url("../assets/marks/laurel-small.svg") right center / contain no-repeat;
-  mask: url("../assets/marks/laurel-small.svg") right center / contain no-repeat;
-  mask-mode: alpha;
 }
 
 .view-switch,
@@ -1149,7 +1123,6 @@ ol.seq li + li { margin-top: 0.4rem; }
 @media (min-width: 800px) {
   .link-list { grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; }
   .brand img { width: 11rem; }
-  .brand-laurel { width: 6.5rem; height: 2rem; }
 }
 
 @media (min-width: 980px) {
@@ -1515,7 +1488,7 @@ body::before {
 
 .ornament {
   width: min(18.5rem, 88%);
-  aspect-ratio: 377 / 40;
+  aspect-ratio: 560 / 64;
   margin: 1.15rem auto 0.2rem;
   background: url("../assets/marks/laurel-divider.svg") center / contain no-repeat;
 }
@@ -1610,45 +1583,46 @@ body::before {
 
 .now-rings {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
+  align-items: flex-start;
+  gap: 0.95rem;
 }
 
 .ring { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
 
-.ring-wreath {
-  display: flex;
-  align-items: center;
-  gap: 0.02rem;
-}
-
-.wreath-slot {
+.ring-medallion {
   position: relative;
-  width: 1.05rem;
-  height: 3.15rem;
-  flex: 0 0 1.05rem;
+  width: 6.56rem;
+  aspect-ratio: 236 / 246;
 }
 
-.wreath-sprig {
+.ring .roman-wreath {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 3.15rem;
-  height: 1rem;
-  background: var(--gold-deep);
-  transform: translate(-50%, -50%) rotate(-90deg);
-  -webkit-mask: url("../assets/marks/laurel-sprig.svg") center / contain no-repeat;
-  mask: url("../assets/marks/laurel-sprig.svg") center / contain no-repeat;
-  mask-mode: alpha;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-.wreath-slot-right .wreath-sprig {
-  transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
-}
+.ring-all { margin-top: 1.48rem; }
+
 .ring p { margin: 0; text-align: center; line-height: 1.15; }
 .ring-face {
   display: grid;
   place-items: center;
+}
+.ring-medallion .ring-face {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 41.46%;
+  width: 62.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.ring-medallion .ring-face svg {
+  width: 100%;
+  height: 100%;
 }
 .ring-face svg,
 .ring-num { grid-area: 1 / 1; }
@@ -1949,8 +1923,6 @@ h3 {
   }
   .track a::before { left: 4px; right: 4px; }
   .track .phase-num { font-size: 0.7rem; }
-  .wreath-slot { width: 0.9rem; height: 2.75rem; flex-basis: 0.9rem; }
-  .wreath-sprig { width: 2.75rem; height: 0.88rem; }
   .track a:nth-child(2) { flex-grow: 1.8; }
   .track a:nth-child(3) { flex-grow: 1.12; }
   .track a:nth-child(4) { flex-grow: 1.35; }
@@ -2145,10 +2117,13 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 .prayer-titles::before {
   content: "";
   display: block;
-  width: 2.4rem;
-  height: 0.85rem;
-  margin: 0.12rem 0 0.08rem;
-  background: url("../assets/marks/rubric-mark.svg") left center / contain no-repeat;
+  width: 0.72rem;
+  height: 0.82rem;
+  margin: 0.08rem 0 0.16rem;
+  background-color: var(--primary);
+  -webkit-mask: url("../assets/marks/liturgical-cross.svg") left center / contain no-repeat;
+  mask: url("../assets/marks/liturgical-cross.svg") left center / contain no-repeat;
+  mask-mode: alpha;
 }
 
 .prayer-head {
@@ -2465,8 +2440,7 @@ tbody tr.is-playing:nth-child(even) {
   .header-main { padding-top: 0 !important; }
   h1, .current-tab, a { color: #000 !important; }
   .brand img,
-  .brand-laurel,
-  .wreath-slot,
+  .roman-wreath,
   .menu-bar,
   .menu-bar::after,
   .banner-rule,
@@ -2485,9 +2459,7 @@ tbody tr.is-playing:nth-child(even) {
   .mile-filter-block,
   .today-pin,
   .takeaway::before,
-  .takeaway::after,
   .level-callout::before,
-  .level-callout::after,
   .prayer-titles::before,
   body::before {
     display: none !important;
@@ -2500,6 +2472,17 @@ tbody tr.is-playing:nth-child(even) {
     border-top: 1px solid #000;
     margin: 0.65rem auto !important;
   }
+  .ring-medallion {
+    width: 4.1rem;
+    height: 4.1rem;
+    aspect-ratio: auto;
+  }
+  .ring-medallion .ring-face {
+    position: static;
+    width: 4.1rem;
+    transform: none;
+  }
+  .ring-all { margin-top: 0 !important; }
   .now-card::before,
   .stop-panel::before,
   .track a::before {

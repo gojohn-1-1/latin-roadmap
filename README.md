@@ -18,7 +18,7 @@ Published at [https://gojohn-1-1.github.io/latin-roadmap/](https://gojohn-1-1.gi
 
 Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft. The header brand row uses the white primary logo. The menu bar uses the white crest with a wheat bar beside the section name. Licenses are in `assets/fonts/`.
 
-The palette keeps the Joyce roles and is tuned for this page: liturgical crimson `#6E1A2A` (the header and the `theme-color`), oxblood `#410F18`, burnished gold `#E4C56A`, antique gold `#8C6A28` for engraved lines on parchment, powder neon `#7FDDFF` (the takeaway label and the today pin only), parchment `#F6EFE3`, cream `#FFFCF6`, and missal ivory `#FBF4E4` on the prayer and specimen cards. Muted text is `#6A5C52`. Laurel sprigs, a small liturgical cross, and double hairline rules are the only added ornaments.
+The palette keeps the Joyce roles and is tuned for this page: liturgical crimson `#6E1A2A` (the header and the `theme-color`), oxblood `#410F18`, burnished gold `#E4C56A`, antique gold `#8C6A28` for engraved lines on parchment, powder neon `#7FDDFF` (the takeaway label and the today pin only), parchment `#F6EFE3`, cream `#FFFCF6`, and missal ivory `#FBF4E4` on the prayer and specimen cards. Muted text is `#6A5C52`. The only added ornaments are a Roman laurel wreath around the current-phase ring, laurel-and-cross dividers on the major section breaks and in the footer, a liturgical cross on each prayer and reading card, and the double hairline rules.
 
 ## Audio
 
