@@ -73,6 +73,7 @@
           <button type="button" role="tab" id="tab-resources" data-tab="resources" aria-controls="panel-resources" aria-selected="false" tabindex="-1">Resources</button>
           <nav class="jumps" data-jumps="resources" aria-label="Resources" hidden>
             <a href="#books">Books</a>
+            <a href="#duolingo">Daily Warm-up</a>
             <a href="#online">Online Tools</a>
             <a href="#links">Checked Links</a>
           </nav>
@@ -172,40 +173,46 @@
           <section id="week" aria-labelledby="week-title">
             <div class="week-head">
               <h2 id="week-title">Typical Week</h2>
-              <p class="week-total">4 hr 45 min</p>
+              <div class="week-total-wrap">
+                <p class="week-total">5 hr 25 min</p>
+                <p class="fine">4 hr 45 min core plus 40 min Duolingo warm-up.</p>
+              </div>
             </div>
-            <div class="week-bar" role="img" aria-label="Sample week of 4 hours 45 minutes. Grammar and exercises 120 minutes, vocabulary 45, reading 75, Mass preparation and review 45.">
+            <div class="week-bar" role="img" aria-label="Sample week of 5 hours 25 minutes. Grammar and exercises 120 minutes, vocabulary 45, Duolingo 40, reading 75, Mass preparation and review 45.">
               <span class="w-grammar" style="flex:120"></span>
               <span class="w-vocab" style="flex:45"></span>
+              <span class="w-duo" style="flex:40"></span>
               <span class="w-read" style="flex:75"></span>
               <span class="w-mass" style="flex:45"></span>
             </div>
             <ul class="week-tiles">
               <li class="week-tile"><p class="week-min">120 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-grammar" aria-hidden="true"></span>Grammar</p></li>
               <li class="week-tile"><p class="week-min">45 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-vocab" aria-hidden="true"></span>Vocabulary</p></li>
+              <li class="week-tile"><p class="week-min">40 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-duo" aria-hidden="true"></span>Duolingo</p></li>
               <li class="week-tile"><p class="week-min">75 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-read" aria-hidden="true"></span>Reading</p></li>
               <li class="week-tile"><p class="week-min">45 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-mass" aria-hidden="true"></span>Mass</p></li>
             </ul>
             <details class="fold">
               <summary><span class="sec-head"><h3>Day by Day</h3></span></summary>
-              <p>About 4 hours 45 minutes. The figures are estimates, not rules.</p>
+              <p>About 5 hours 25 minutes: 4 hours 45 minutes of core work plus 40 minutes of Duolingo. The figures are estimates, not rules.</p>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr><th>Day</th><th>Min</th><th>Work</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>Mon</td><td>39</td><td>Grammar 30, cards 9</td></tr>
-                    <tr><td>Tue</td><td>39</td><td>Grammar 30, cards 9</td></tr>
-                    <tr><td>Wed</td><td>39</td><td>Grammar 30, cards 9</td></tr>
+                    <tr><td>Mon</td><td>49</td><td>Duolingo 10, grammar 30, cards 9</td></tr>
+                    <tr><td>Tue</td><td>49</td><td>Duolingo 10, grammar 30, cards 9</td></tr>
+                    <tr><td>Wed</td><td>49</td><td>Duolingo 10, grammar 30, cards 9</td></tr>
                     <tr><td>Thu</td><td>39</td><td>Grammar 30, cards 9</td></tr>
-                    <tr><td>Fri</td><td>59</td><td>Reading 30, Sunday Propers preview 20, cards 9</td></tr>
+                    <tr><td>Fri</td><td>69</td><td>Duolingo 10, reading 30, Sunday Propers preview 20, cards 9</td></tr>
                     <tr><td>Sat</td><td>45</td><td>Reading 45, including a weekly review of the week’s forms</td></tr>
                     <tr><td>Sun</td><td>25</td><td>Mass, then a 25-minute review</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p>Grammar is four 30-minute sessions: a new form, a paradigm drill, and exercises from the textbook. Vocabulary is five 9-minute card reviews on weekdays. Reading follows the current text: prayers in Phases 0 and 1, Collects and Gospels in Phase 2, the Vulgate in Phase 3, and the Summa in Phase 4. Mass preparation is 20 minutes on Friday and 25 minutes on Sunday after Mass. The rows add to 285 minutes.</p>
+              <p>Grammar is four 30-minute sessions: a new form, a paradigm drill, and exercises from the textbook. Vocabulary is five 9-minute card reviews on weekdays. Reading follows the current text: prayers in Phases 0 and 1, Collects and Gospels in Phase 2, the Vulgate in Phase 3, and the Summa in Phase 4. Mass preparation is 20 minutes on Friday and 25 minutes on Sunday after Mass. The rows add to 325 minutes.</p>
+              <p>Duolingo is four 10-minute sessions (Mon, Tue, Wed, Fri) that feed the tutor lessons and the grammar and audio drills. In each session, pick two or three words, sentences, or grammar questions and bring them to the next lesson or drill. It is a warm-up, not a track. A missed day does not reset the plan. There are no streaks, XP, points, or badges; Duolingo shows them, and this plan ignores them. Ecclesiastical pronunciation and the liturgical forms in the other resources take precedence over Duolingo, which teaches Classical pronunciation and everyday Roman sentences. Unit names under the phases are from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. From Phase 3, once the course is finished, the 40 minutes go to vocabulary cards or Latin-first reading.</p>
             </details>
           </section>
 
@@ -244,7 +251,7 @@
 
           <details class="fold" id="estimate">
             <summary><span class="sec-head"><h2>Level Estimate</h2></span></summary>
-            <p>Estimates at about 4 hours 45 minutes a week. If the real average is 3 hours, multiply each phase length by about 1.6.</p>
+            <p>Estimates at about 4 hours 45 minutes a week. Duolingo minutes are not counted in these hours. If the real average is 3 hours, multiply each phase length by about 1.6.</p>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -269,7 +276,9 @@
               <li>Pronunciation feedback: the audio is a synthetic Italian voice. A teacher, class, or recorded chant would correct it. Not yet arranged.</li>
               <li>Vowel length: the Missal marks no length, and the audio does not model it. Dictionaries (Logeion and Lewis &amp; Short) mark it.</li>
               <li>Whether to add the Breviary after Phase 2. The Divinum Officium link was not verified from this check; see Resources.</li>
-              <li>Pace: confirm that 4 hours 45 minutes a week is realistic after the first two weeks, and rewrite the dates in <code>js/data.js</code> if it is not.</li>
+              <li>Pace: confirm that 4 hours 45 minutes of core work a week (plus 40 minutes of Duolingo) is realistic after the first two weeks, and rewrite the dates in <code>js/data.js</code> if it is not.</li>
+              <li>Not confirmed: the current state of Duolingo’s Latin audio (recorded or synthetic). It teaches Classical pronunciation, so use it for words, not for sounds.</li>
+              <li>Duolingo unit names are from a public list of July 8, 2025. A later public summary describes four sections and about 20 units. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
             </ul>
           </details>
         </div>
@@ -296,13 +305,19 @@
             </div>
           </div>
           <div id="phase-list"></div>
+          <form class="duo-unit" id="duo-unit-form">
+            <label for="duo-unit-input">Current Duolingo unit</label>
+            <input id="duo-unit-input" type="text" maxlength="80" autocomplete="off" placeholder="For example: Section 1, Unit 4 (approximate)">
+            <div class="tick-tools"><button type="submit" id="duo-unit-save">Save</button><button type="button" id="duo-unit-clear">Clear</button></div>
+            <p class="fine" id="duo-unit-status" role="status"></p>
+          </form>
           <div class="tick-foot">
             <div class="tick-tools">
               <button type="button" id="export-ticks">Export</button>
               <label class="btn">Import
                 <input id="import-file" type="file" accept="application/json,.json">
               </label>
-              <button type="button" id="clear-ticks">Clear ticks and notes</button>
+              <button type="button" id="clear-ticks">Clear all</button>
             </div>
             <p id="save-note" class="fine"></p>
           </div>
@@ -673,7 +688,7 @@
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-resources" aria-labelledby="tab-resources" hidden>
-        <p class="panel-intro">Use Collins as the spine. Scanlon is optional and shorter. Do not run both as spines. Links below were checked on December 12, 2026, except where a row says otherwise.</p>
+        <p class="panel-intro">Use Collins as the spine. Scanlon is optional and shorter. Do not run both as spines. Links below were checked on December 12, 2026, except where a row says otherwise. Duolingo is a warm-up only.</p>
         <details class="fold" id="books">
           <summary><span class="sec-head"><h2>Books</h2></span></summary>
           <div class="rows">
@@ -711,6 +726,21 @@
             </article>
           </div>
         </details>
+        <details class="fold" id="duolingo">
+          <summary><span class="sec-head"><h2>Daily Warm-up</h2></span></summary>
+          <div class="rows">
+            <article class="row">
+              <div class="lead">40 min</div>
+              <div>
+                <h3>Duolingo Latin</h3>
+                <p>A short vocabulary and sentence-pattern warm-up that feeds the tutor lessons and the grammar and audio drills. It is not a track and not a source of pronunciation. Four 10-minute sessions a week. No streaks, XP, points, or badges.</p>
+                <p>It teaches Classical pronunciation and everyday Roman sentences, not Ecclesiastical pronunciation or liturgical Latin. Where a form or sound differs, Collins or Scanlon, the 1962 Missal text, and the tutor take precedence. The course is short: 22 units in two sections, 322 lessons, about 1,000 words, by an unofficial tracker.</p>
+                <p>Unit names cited on this site are from duolingodata.com, Latin from English, 22 units, listed July 8, 2025 and edited July 9, 2025. A later public summary describes four sections and about 20 units. Every unit citation is therefore approximate. Duolingo’s path changes over time.</p>
+                <p><a href="https://www.duolingo.com/course/la/en/Learn-Latin">Duolingo Latin course</a> · <a href="https://duolingodata.com/dat/lafen22v2.html">Latin from English, 22 units, July 8, 2025</a> (unofficial)</p>
+              </div>
+            </article>
+          </div>
+        </details>
         <details class="fold" id="online">
           <summary><span class="sec-head"><h2>Online Tools</h2></span></summary>
           <div class="table-wrap">
@@ -731,13 +761,14 @@
                 <tr><td><a href="https://www.latinitium.com/">Latinitium</a></td><td>Optional reading practice.</td></tr>
                 <tr><td><a href="https://www.thelatinlibrary.com/">The Latin Library</a></td><td>Plain-text Vulgate. <a href="https://www.thelatinlibrary.com/bible.html">Bible index</a>.</td></tr>
                 <tr><td><a href="https://www.divinumofficium.com/">Divinum Officium</a></td><td>Mass and Office texts. Unverified: an automated request on December 12, 2026 received HTTP 403. Open it in a browser before relying on it, and drop it if it fails.</td></tr>
+                <tr><td><a href="https://www.duolingo.com/course/la/en/Learn-Latin">Duolingo Latin</a></td><td>Optional warm-up only; see Daily Warm-up above.</td></tr>
               </tbody>
             </table>
           </div>
         </details>
         <details class="fold" id="links">
           <summary><span class="sec-head"><h2>Checked Links</h2></span></summary>
-          <p>Checked December 12, 2026. “200” means the final status after redirects. Divinum Officium is the exception.</p>
+          <p>Checked December 12, 2026. “200” means the final status after redirects. Divinum Officium is the exception. Duolingo rows checked December 13, 2026.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -772,6 +803,8 @@
                 <tr><td><a href="https://www.thelatinlibrary.com/">The Latin Library</a></td><td>200</td></tr>
                 <tr><td><a href="https://www.thelatinlibrary.com/bible.html">Latin Library Bible index</a></td><td>200</td></tr>
                 <tr><td><a href="https://www.divinumofficium.com/">Divinum Officium</a></td><td>Unverified (403 to the check)</td></tr>
+                <tr><td><a href="https://www.duolingo.com/course/la/en/Learn-Latin">Duolingo Latin course</a>. Checked December 13, 2026.</td><td>200</td></tr>
+                <tr><td><a href="https://duolingodata.com/dat/lafen22v2.html">Latin from English, 22 units, July 8, 2025</a> (unofficial). Checked December 13, 2026.</td><td>200</td></tr>
               </tbody>
             </table>
           </div>

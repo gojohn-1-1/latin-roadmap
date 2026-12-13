@@ -21,6 +21,11 @@
         "Follow the Prayers at the Foot of the Altar from the Latin alone."
       ]
     },
+    "duolingo": {
+      "use": "Start with a sound check: play one Duolingo audio clip, then say the same word the Ecclesiastical way (c, g, v, ae). Each week, copy 3 to 5 Duolingo sentences into a note and label the case of every noun with the tutor.",
+      "topics": "Section 1, Units 1–3: “Use basic phrases,” “Greet people,” “Say where people live.” Approximate; Duolingo’s path changes over time. It does not set the order of this phase.",
+      "scope": "Classical pronunciation and secular Roman sentences. Ecclesiastical sounds and the prayers in this phase take precedence. The course is short (22 units)."
+    },
     "items": [
       {
         "id": "p0a",
@@ -64,6 +69,11 @@
         "The subjunctive is only recognised in this phase (sanctificetur, fiat, suscipiat). It is taught in Phase 2."
       ]
     },
+    "duolingo": {
+      "use": "Turn two or three Duolingo sentences a week into verb drills: find the verb, name its person and number, then write the same verb for the other persons. Bring one question about an ending to the tutor session.",
+      "topics": "Section 1, Units 4–9: “Form the plural,” “Discuss school,” “Describe your parents,” “Form direct objects,” “Discuss travel,” “Use plural verbs.” Approximate; Duolingo’s path changes over time.",
+      "scope": "Its grammar is shallow. The imperfect, future, perfect, and passive forms of this phase come from Collins or Scanlon and the tutor. Liturgical Latin takes precedence over its everyday sentences."
+    },
     "items": [
       {
         "id": "p1a",
@@ -105,6 +115,11 @@
         "Parse the Collect pattern: invocation, relative clause, petition, purpose clause, conclusion.",
         "End state: a full Sunday Mass followed in Latin alone."
       ]
+    },
+    "duolingo": {
+      "use": "Finish the short course here if it is not done, or keep it as a light 10-minute warm-up. Full attention goes to the subjunctive and the Propers. Stop if it stops adding words.",
+      "topics": "Section 2, Units 1–13: work, routines, emotions, food, time, adverbs, home, “Discuss Roman gods,” “Form indirect objects,” activities, hobbies, nature, “Talk about a feast.” Approximate; Duolingo’s path changes over time.",
+      "scope": "No unit name on the list covers the subjunctive, participles, or Collect syntax. The Propers and the 1962 Missal text take precedence."
     },
     "items": [
       {
@@ -148,6 +163,11 @@
         "Gospels and Epistles read in the Vulgate before the Sunday Mass that uses them."
       ]
     },
+    "duolingo": {
+      "use": "Optional: a 10-minute vocabulary refresh before reading, or retire it. If the course is finished, move the four slots to vocabulary cards or Vulgate reading.",
+      "topics": "None. No unit name on the list is scriptural; nothing on it reaches Vulgate syntax. Approximate; Duolingo’s path changes over time.",
+      "scope": "The Vulgate outgrows this course. Vulgate idiom and Ecclesiastical pronunciation take precedence."
+    },
     "items": [
       {
         "id": "p3a",
@@ -189,6 +209,11 @@
         "Latin first, then the English Dominican translation as a check.",
         "The plan ends at reading single articles with a dictionary. Fluent reading without one is not promised by September 2028."
       ]
+    },
+    "duolingo": {
+      "use": "Retired. Use the four weekly slots for Scholastic vocabulary cards and Latin-first reading of the Summa.",
+      "topics": "None. No unit name on the list covers Scholastic or theological vocabulary.",
+      "scope": "Aquinas is far beyond a 22-unit beginner course. Dictionary reading and the Corpus Thomisticum text take precedence."
     },
     "items": [
       {

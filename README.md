@@ -1,6 +1,6 @@
 # Latin Roadmap
 
-A static study page for Ecclesiastical Latin from December 2026 through September 2028. The first aim is to follow the Traditional Latin Mass (1962 Missal) in Latin without a missal supplement. The later aim is to read the Clementine Vulgate, and then individual articles of the *Summa Theologiae*, with a dictionary. The page is one document with six sections — Overview, Plan, Mass & Prayers, Resources, TLM Without a Supplement, and Vulgate & Summa — opened from a menu. The address hash is the section (`#plan`, `#prayers`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks and study notes are stored separately under the key `joyce-latin-roadmap-v1`. There are 30 milestones: 25 language items (`p0a` to `p4e`) and 5 Mass items (`tlm1` to `tlm5`).
+A static study page for Ecclesiastical Latin from December 2026 through September 2028. The first aim is to follow the Traditional Latin Mass (1962 Missal) in Latin without a missal supplement. The later aim is to read the Clementine Vulgate, and then individual articles of the *Summa Theologiae*, with a dictionary. The page is one document with six sections — Overview, Plan, Mass & Prayers, Resources, TLM Without a Supplement, and Vulgate & Summa — opened from a menu. The address hash is the section (`#plan`, `#prayers`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks, study notes, and the saved Duolingo unit are stored separately from the audio rate under the key `joyce-latin-roadmap-v1`. There are 30 milestones: 25 language items (`p0a` to `p4e`) and 5 Mass items (`tlm1` to `tlm5`).
 
 ## Local view
 
@@ -23,6 +23,12 @@ The palette is the classic Joyce set: maroon `#5E1A2B`, oxblood `#3E0F1B`, wheat
 ## Audio
 
 The clips in `assets/audio/` are an Italian neural voice (Microsoft Edge text-to-speech, it-IT-DiegoNeural) reading Latin spelled out in Italian letters to approximate Ecclesiastical pronunciation, pitched down one semitone. It is not a Latin speaker and does not chant. Use it as a rough guide. The words of consecration are not recorded.
+
+## Duolingo units
+
+Unit names are taken from the unofficial public list [Latin from English, 22 units](https://duolingodata.com/dat/lafen22v2.html), dated July 8, 2025 and edited July 9, 2025. It gives Section 1 (9 units) and Section 2 (13 units), with a name for each unit, and counts 322 lessons. A November 2026 secondary summary describes four sections and about 20 units and gives no unit names. Every citation on the page is therefore marked approximate. Duolingo’s path changes over time.
+
+Duolingo teaches Classical pronunciation and everyday Roman sentences. Ecclesiastical pronunciation, the 1962 Missal text, Collins or Scanlon, and the tutor take precedence over it. It is a short warm-up, not a track. Streaks, XP, points, and badges are ignored. The Plan tab keeps one saved label, the current Duolingo unit, in the same browser record and in the JSON export.
 
 ## Sources
 
