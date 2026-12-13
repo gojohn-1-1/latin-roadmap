@@ -63,16 +63,19 @@
 }
 
 :root {
-  --primary: #5e1a2b;
-  --depth: #3e0f1b;
-  --wheat: #e2c98e;
+  --primary: #6e1a2a;
+  --depth: #410f18;
+  --wheat: #e4c56a;
+  --gold-deep: #8c6a28;
   --neon: #7fddff;
-  --parchment: #f7f1e6;
-  --cream: #fffdf8;
-  --muted: #6a5c54;
-  --rule: #d8cbb4;
-  --ink: #2a1a1e;
-  --bar: #8a4a59;
+  --parchment: #f6efe3;
+  --cream: #fffcf6;
+  --missal: #fbf4e4;
+  --playing: #f8e7e3;
+  --muted: #6a5c52;
+  --rule: #d9cbb2;
+  --ink: #2a181c;
+  --bar: #8e4d5c;
   --serif: "Playfair Display Lining", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Montserrat", "Segoe UI", sans-serif;
   --uncial: "Uncial Antiqua Lining", "Playfair Display Lining", serif;
@@ -91,8 +94,8 @@ html {
 
 body {
   margin: 0;
-  /* Maroon is what iOS samples for the status bar and the top bounce.
-     The content slab below paints the warm cream, including the bottom bounce. */
+  /* The header crimson is what iOS samples for the status bar and the top bounce.
+     The content slab below paints the warm parchment, including the bottom bounce. */
   background-color: var(--primary);
   color: var(--ink);
   font-family: var(--sans);
@@ -160,10 +163,16 @@ a:hover { color: var(--depth); }
 }
 
 .banner-rule {
-  height: 1px;
-  background: var(--wheat);
+  height: 5px;
   border: 0;
   margin: 0;
+  background-color: var(--primary);
+  background-image:
+    linear-gradient(var(--wheat), var(--wheat)),
+    linear-gradient(var(--wheat), var(--wheat));
+  background-size: 100% 1px, 100% 1px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
 }
 
 .brand {
@@ -177,6 +186,25 @@ a:hover { color: var(--depth); }
   width: 9.5rem;
   height: auto;
   display: block;
+}
+
+.brand-title {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.brand-laurel {
+  display: block;
+  width: 5rem;
+  height: 1.55rem;
+  margin-top: 0.18rem;
+  background-color: var(--wheat);
+  -webkit-mask: url("../assets/marks/laurel-sprig.svg") right center / contain no-repeat;
+  mask: url("../assets/marks/laurel-sprig.svg") right center / contain no-repeat;
+  mask-mode: alpha;
 }
 
 .kicker,
@@ -197,7 +225,7 @@ h1, h2, h3, .kpi-value, .panel-value {
 }
 
 h1 {
-  margin: 0 0 0 auto;
+  margin: 0;
   font-size: clamp(1.2rem, 4.4vw, 2rem);
   line-height: 1;
   text-align: right;
@@ -261,7 +289,7 @@ h1 {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 8px 18px rgba(62, 15, 27, 0.18);
+  box-shadow: 0 8px 18px rgba(65, 15, 24, 0.18);
 }
 
 .to-top[hidden] { display: none; }
@@ -302,7 +330,7 @@ p { margin: 0.75rem 0; }
   border-radius: 2px;
   padding: 0.85rem 1rem 0.75rem;
   box-shadow:
-    0 8px 18px rgba(62, 15, 27, 0.14),
+    0 8px 18px rgba(65, 15, 24, 0.12),
     inset 0 0 0 1px var(--rule);
 }
 
@@ -372,10 +400,11 @@ p { margin: 0.75rem 0; }
 }
 
 .takeaway {
+  position: relative;
   background: var(--primary);
   color: #fff;
   border-left: 4px solid var(--neon);
-  padding: 0.85rem 1rem 0.95rem;
+  padding: 0.95rem 1.15rem 1rem 1.05rem;
   margin: 1rem 0;
 }
 
@@ -392,6 +421,31 @@ p { margin: 0.75rem 0; }
   margin: 0.35rem 0 0;
   font-family: var(--sans);
   color: #fff;
+}
+
+.takeaway::before,
+.level-callout::before {
+  content: "";
+  position: absolute;
+  inset: 0.38rem 0.42rem 0.38rem 0.48rem;
+  border: 1px solid var(--wheat);
+  border-left: 0;
+  pointer-events: none;
+}
+
+.takeaway::after,
+.level-callout::after {
+  content: "";
+  position: absolute;
+  top: 0.26rem;
+  right: 0.32rem;
+  width: 1.9rem;
+  height: 0.82rem;
+  background: var(--wheat);
+  pointer-events: none;
+  -webkit-mask: url("../assets/marks/laurel-small.svg") right center / contain no-repeat;
+  mask: url("../assets/marks/laurel-small.svg") right center / contain no-repeat;
+  mask-mode: alpha;
 }
 
 .view-switch,
@@ -479,9 +533,9 @@ button[aria-pressed="true"] {
   flex: 0 0 auto;
 }
 
-.swatch.gael { background: rgba(94, 26, 43, 0.55); }
-.swatch.connacht { background: rgba(94, 26, 43, 0.55); }
-.swatch.munster { background: rgba(226, 201, 142, 0.9); }
+.swatch.gael { background: rgba(110, 26, 42, 0.55); }
+.swatch.connacht { background: rgba(110, 26, 42, 0.55); }
+.swatch.munster { background: rgba(228, 197, 106, 0.9); }
 .swatch.ulster { background: #7fddff; }
 
 .dialect-region { cursor: pointer; }
@@ -813,7 +867,7 @@ button[aria-pressed="true"] {
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--depth);
-  background: rgba(226, 201, 142, 0.45);
+  background: rgba(228, 197, 106, 0.45);
   vertical-align: 0.12em;
   white-space: nowrap;
 }
@@ -827,8 +881,9 @@ button[aria-pressed="true"] {
 #phase-list .stop-panel { scroll-margin-top: calc(3.25rem + env(safe-area-inset-top)); }
 
 .stop-panel {
+  position: relative;
   background: var(--cream);
-  padding: 0.95rem 1rem 0.4rem;
+  padding: 1.2rem 1rem 0.4rem;
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 
@@ -1061,13 +1116,17 @@ ol.seq li + li { margin-top: 0.4rem; }
 }
 
 .site-footer {
-  margin-top: 0.4rem;
-  padding: 0.7rem 0 calc(4.5rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--rule);
+  margin-top: 0.85rem;
+  padding: 0.35rem 0 calc(4.5rem + env(safe-area-inset-bottom));
+  border-top: 0;
+  text-align: center;
 }
+
+.site-footer .ornament { margin-bottom: 0.45rem; }
 
 .site-footer p {
   margin: 0;
+  text-align: center;
   font-weight: 600;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -1090,6 +1149,7 @@ ol.seq li + li { margin-top: 0.4rem; }
 @media (min-width: 800px) {
   .link-list { grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; }
   .brand img { width: 11rem; }
+  .brand-laurel { width: 6.5rem; height: 2rem; }
 }
 
 @media (min-width: 980px) {
@@ -1109,8 +1169,8 @@ ol.seq li + li { margin-top: 0.4rem; }
 
 @media (max-width: 720px) {
   .header-main {
-    padding: 1.25rem 0;
-    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    padding: 0.8rem 0 0.62rem;
+    padding-top: calc(0.8rem + env(safe-area-inset-top, 0px));
   }
   .brand { gap: 0.55rem; }
   .brand img { width: 7.75rem; }
@@ -1220,6 +1280,22 @@ body::before {
   color: var(--cream);
 }
 
+.menu-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--wheat), var(--wheat)),
+    linear-gradient(var(--wheat), var(--wheat));
+  background-size: 100% 1px, 100% 1px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+}
+
 .menu-lockup {
   display: flex;
   align-items: center;
@@ -1319,7 +1395,7 @@ body::before {
 .drawer-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(62, 15, 27, 0.55);
+  background: rgba(65, 15, 24, 0.55);
   opacity: 0;
   transition: opacity 220ms ease;
 }
@@ -1378,7 +1454,7 @@ body::before {
   text-transform: uppercase;
 }
 
-.tab-block { border-top: 1px solid rgba(226, 201, 142, 0.35); }
+.tab-block { border-top: 1px solid rgba(228, 197, 106, 0.4); }
 
 .tab-block:first-child { padding-top: 1.125rem; }
 
@@ -1433,9 +1509,26 @@ body::before {
 #panel-plan > #milestones { margin-top: 1.75rem; }
 
 .ref-divider {
-  margin-top: 0.35rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 0.15rem;
+  padding-top: 0.2rem;
+}
+
+.ornament {
+  width: min(18.5rem, 88%);
+  aspect-ratio: 377 / 40;
+  margin: 1.15rem auto 0.2rem;
+  background: url("../assets/marks/laurel-divider.svg") center / contain no-repeat;
+}
+
+.ref-divider .ornament,
+.site-footer .ornament {
+  width: min(14.5rem, 76%);
+  margin: 0.1rem auto 0.55rem;
+}
+
+.ornament + .fold,
+.ornament + section {
+  margin-top: 0.85rem;
 }
 
 .ref-divider .dash-label { color: var(--primary); }
@@ -1468,7 +1561,7 @@ body::before {
   background: var(--cream);
   border-radius: 2px;
   box-shadow:
-    0 8px 18px rgba(62, 15, 27, 0.14),
+    0 8px 18px rgba(65, 15, 24, 0.12),
     inset 0 0 0 1px var(--rule);
 }
 
@@ -1485,10 +1578,26 @@ body::before {
 }
 
 .now-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.65rem 0.85rem;
   align-items: center;
+  padding-top: 1.15rem;
+}
+
+.now-card::before,
+.stop-panel::before {
+  content: "";
+  position: absolute;
+  top: 0.42rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  height: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top / 100% 1px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) bottom / 100% 1px no-repeat;
 }
 
 .now-name {
@@ -1506,6 +1615,36 @@ body::before {
 }
 
 .ring { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+
+.ring-wreath {
+  display: flex;
+  align-items: center;
+  gap: 0.02rem;
+}
+
+.wreath-slot {
+  position: relative;
+  width: 1.05rem;
+  height: 3.15rem;
+  flex: 0 0 1.05rem;
+}
+
+.wreath-sprig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.15rem;
+  height: 1rem;
+  background: var(--gold-deep);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  -webkit-mask: url("../assets/marks/laurel-sprig.svg") center / contain no-repeat;
+  mask: url("../assets/marks/laurel-sprig.svg") center / contain no-repeat;
+  mask-mode: alpha;
+}
+
+.wreath-slot-right .wreath-sprig {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
+}
 .ring p { margin: 0; text-align: center; line-height: 1.15; }
 .ring-face {
   display: grid;
@@ -1560,11 +1699,14 @@ body::before {
 }
 
 .track a {
+  position: relative;
   flex: 1 0 5.4rem;
   min-height: 44px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.08rem;
   text-align: center;
   text-decoration: none;
   color: var(--primary);
@@ -1574,13 +1716,56 @@ body::before {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.4rem 0.35rem;
+  padding: 0.62rem 0.28rem 0.32rem;
+}
+
+.track a::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top / 100% 1px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) bottom / 100% 1px no-repeat;
 }
 
 .track a.is-now {
   color: var(--cream);
   background: var(--primary);
-  box-shadow: inset 0 3px 0 var(--wheat);
+  box-shadow: none;
+}
+
+.track a.is-now::before {
+  background:
+    linear-gradient(var(--wheat), var(--wheat)) top / 100% 1px no-repeat,
+    linear-gradient(rgba(228, 197, 106, 0.55), rgba(228, 197, 106, 0.55)) bottom / 100% 1px no-repeat;
+}
+
+.phase-num,
+.phase-roman {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.track .phase-num {
+  font-size: 0.78rem;
+}
+
+.track a.is-now .phase-num { color: var(--wheat); }
+
+.phase-switch .phase-num {
+  margin-right: 0.28rem;
+}
+
+.stop-panel .phase-roman,
+td .phase-roman {
+  margin-right: 0.35rem;
 }
 
 .today-pin {
@@ -1621,7 +1806,7 @@ body::before {
 
 .scale .is-expected { background: var(--primary); color: var(--cream); }
 .scale .is-possible {
-  background: linear-gradient(90deg, rgba(94, 26, 43, 0.22) 42%, var(--cream) 42%);
+  background: linear-gradient(90deg, rgba(110, 26, 42, 0.22) 42%, var(--cream) 42%);
 }
 .scale .is-faded { color: var(--muted); }
 .scale-note { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.95rem; }
@@ -1757,11 +1942,15 @@ h3 {
   .track a {
     flex: 1 1 0;
     min-width: 0;
-    font-size: 0.64rem;
-    letter-spacing: 0.02em;
+    font-size: 0.62rem;
+    letter-spacing: 0.01em;
     line-height: 1.15;
-    padding: 0.45rem 0.12rem;
+    padding: 0.72rem 0.1rem 0.28rem;
   }
+  .track a::before { left: 4px; right: 4px; }
+  .track .phase-num { font-size: 0.7rem; }
+  .wreath-slot { width: 0.9rem; height: 2.75rem; flex-basis: 0.9rem; }
+  .wreath-sprig { width: 2.75rem; height: 0.88rem; }
   .track a:nth-child(2) { flex-grow: 1.8; }
   .track a:nth-child(3) { flex-grow: 1.12; }
   .track a:nth-child(4) { flex-grow: 1.35; }
@@ -1888,13 +2077,13 @@ button.play-btn::before {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(94, 26, 43, 0.1);
+  background: rgba(110, 26, 42, 0.1);
   transform: translate(-50%, -50%);
 }
 
 button.play-btn:hover { background: transparent; }
 
-button.play-btn:hover::before { background: rgba(94, 26, 43, 0.16); }
+button.play-btn:hover::before { background: rgba(110, 26, 42, 0.16); }
 
 button.play-btn svg { position: relative; }
 
@@ -1928,17 +2117,38 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   background: var(--cream);
   border-radius: 2px;
   box-shadow:
-    0 8px 18px rgba(62, 15, 27, 0.14),
+    0 8px 18px rgba(65, 15, 24, 0.12),
     inset 0 0 0 1px var(--rule);
   padding: 0.85rem 0.95rem 0.95rem;
   min-width: 0;
 }
 
-.prayer-card.is-playing {
-  background: #f4e8ea;
+.prayer-card {
+  background: var(--missal);
+  padding: 0.8rem 0.95rem 0.95rem 1.05rem;
   box-shadow:
-    inset 3px 0 0 var(--wheat),
-    inset 0 0 0 1px var(--rule);
+    0 8px 18px rgba(65, 15, 24, 0.12),
+    inset 3px 0 0 var(--primary),
+    inset 4px 0 0 var(--gold-deep),
+    inset 0 0 0 1px #c4ae84;
+}
+
+.prayer-card.is-playing {
+  background: var(--playing);
+  box-shadow:
+    0 8px 18px rgba(65, 15, 24, 0.12),
+    inset 3px 0 0 var(--primary),
+    inset 6px 0 0 var(--wheat),
+    inset 0 0 0 1px #c4ae84;
+}
+
+.prayer-titles::before {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 0.85rem;
+  margin: 0.12rem 0 0.08rem;
+  background: url("../assets/marks/rubric-mark.svg") left center / contain no-repeat;
 }
 
 .prayer-head {
@@ -2099,10 +2309,11 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 .scan-card .seq { margin-bottom: 0; }
 
 .level-callout {
+  position: relative;
   background: var(--primary);
   color: #fff;
   border-left: 4px solid var(--neon);
-  padding: 0.9rem 1rem 1rem;
+  padding: 1rem 1.15rem 1.05rem 1.05rem;
   margin: 0.85rem 0 0.15rem;
 }
 
@@ -2146,20 +2357,20 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 button.play-btn[aria-pressed="true"] .icon-stop { display: block; }
 
 .phrase-line.is-playing {
-  background: #f4e8ea;
+  background: var(--playing);
   box-shadow: inset 3px 0 0 var(--wheat);
 }
 
 tbody tr.is-playing,
 tbody tr.is-playing:nth-child(even) {
-  background: #f4e8ea;
+  background: var(--playing);
   box-shadow: inset 3px 0 0 var(--wheat);
 }
 
 @media (max-width: 720px) {
   table tbody tr.is-playing,
   table tbody tr.is-playing:nth-child(even) {
-    background: #f4e8ea;
+    background: var(--playing);
     box-shadow: inset 3px 0 0 var(--wheat), inset 0 0 0 1px var(--rule);
   }
 
@@ -2254,7 +2465,10 @@ tbody tr.is-playing:nth-child(even) {
   .header-main { padding-top: 0 !important; }
   h1, .current-tab, a { color: #000 !important; }
   .brand img,
+  .brand-laurel,
+  .wreath-slot,
   .menu-bar,
+  .menu-bar::after,
   .banner-rule,
   .drawer,
   .to-top,
@@ -2270,8 +2484,35 @@ tbody tr.is-playing:nth-child(even) {
   .phase-switch,
   .mile-filter-block,
   .today-pin,
+  .takeaway::before,
+  .takeaway::after,
+  .level-callout::before,
+  .level-callout::after,
+  .prayer-titles::before,
   body::before {
     display: none !important;
+  }
+  .ornament {
+    background: none !important;
+    height: 0 !important;
+    aspect-ratio: auto !important;
+    width: 5.5rem !important;
+    border-top: 1px solid #000;
+    margin: 0.65rem auto !important;
+  }
+  .now-card::before,
+  .stop-panel::before,
+  .track a::before {
+    background: #000 !important;
+    height: 1px !important;
+  }
+  .prayer-card { border-left: 3px solid #000 !important; }
+  .track a,
+  .track a.is-now,
+  .phase-num,
+  .phase-roman {
+    background: #fff !important;
+    color: #000 !important;
   }
   .tab-panel,
   .tab-panel[hidden] { display: block !important; }

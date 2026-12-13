@@ -244,10 +244,45 @@
     return MONTHS[start.getMonth()] + " " + start.getDate() + ", " + start.getFullYear() + " – " + MONTHS[end.getMonth()] + " " + end.getDate() + ", " + end.getFullYear();
   }
 
-  function phaseTitle(phase) {
+  var PHASE_ROMAN = ["0", "I", "II", "III", "IV"];
+
+  function phaseParts(phase) {
     var match = phase.name.match(/^(\d+)\s+(.*)$/);
-    if (!match) return phase.name;
-    return "Phase " + match[1] + " · " + match[2];
+    if (!match) return null;
+    var n = Number(match[1]);
+    return {
+      arabic: match[1],
+      roman: PHASE_ROMAN[n] || match[1],
+      name: match[2],
+    };
+  }
+
+  function phaseTitle(phase) {
+    var parts = phaseParts(phase);
+    if (!parts) return phase.name;
+    return "Phase " + parts.roman + " · " + parts.name;
+  }
+
+  function phaseAccessibleName(phase) {
+    var parts = phaseParts(phase);
+    if (!parts) return phase.name;
+    return "Phase " + parts.arabic + ", " + parts.name;
+  }
+
+  function fillPhaseHeading(el, phase) {
+    var parts = phaseParts(phase);
+    el.textContent = "";
+    if (!parts) {
+      el.textContent = phase.name;
+      return;
+    }
+    el.setAttribute("aria-label", phaseAccessibleName(phase));
+    var num = document.createElement("span");
+    num.className = "phase-roman";
+    num.setAttribute("aria-hidden", "true");
+    num.textContent = parts.roman;
+    el.appendChild(num);
+    el.appendChild(document.createTextNode(" " + parts.name));
   }
 
   function todayDate() {
@@ -311,7 +346,10 @@
     var nameEl = $("now-name");
     var dateEl = $("now-dates");
     if (phase) {
-      if (nameEl) nameEl.textContent = phaseTitle(phase);
+      if (nameEl) {
+        nameEl.textContent = phaseTitle(phase);
+        nameEl.setAttribute("aria-label", phaseAccessibleName(phase));
+      }
       if (dateEl) dateEl.textContent = formatRange(phase);
       var phaseDone = phase.items.filter(function (item) { return isDone(item.id); }).length;
       var phaseTotal = phase.items.length;
@@ -319,9 +357,12 @@
       var phaseDen = $("phase-total");
       if (phaseNum) phaseNum.textContent = String(phaseDone);
       if (phaseDen) phaseDen.textContent = String(phaseTotal);
-      setRing("phase-ring", phaseDone, phaseTotal, phaseDone + " of " + phaseTotal + " milestones in " + phaseTitle(phase));
+      setRing("phase-ring", phaseDone, phaseTotal, phaseDone + " of " + phaseTotal + " milestones in " + phaseAccessibleName(phase));
     } else {
-      if (nameEl) nameEl.textContent = "After the plan";
+      if (nameEl) {
+        nameEl.textContent = "After the plan";
+        nameEl.removeAttribute("aria-label");
+      }
       if (dateEl) dateEl.textContent = "The September 2028 plan has ended.";
       setRing("phase-ring", 0, 1, "The September 2028 plan has ended.");
     }
@@ -623,7 +664,7 @@
       kicker.className = "kicker-small";
       kicker.textContent = phase.dates + " · " + phase.level;
       var title = document.createElement("h3");
-      title.textContent = phase.name;
+      fillPhaseHeading(title, phase);
       titles.appendChild(kicker);
       titles.appendChild(title);
       var count = document.createElement("p");
@@ -648,7 +689,7 @@
         var block = document.createElement("div");
         block.className = "tlm-phase";
         var h = document.createElement("h3");
-        h.textContent = phase.name;
+        fillPhaseHeading(h, phase);
         var ul = document.createElement("ul");
         ul.className = "ticks";
         tlm.forEach(function (item) { ul.appendChild(tickItem(item)); });
