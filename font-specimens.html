@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font specimens</title>
+  <link rel="icon" href="assets/marks/crest-section.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Cinzel";
+      src: url("assets/fonts/Cinzel-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "EB Garamond";
+      src: url("assets/fonts/EBGaramond-latin.woff2") format("woff2");
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("assets/fonts/CormorantGaramond-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IM Fell English";
+      src: url("assets/fonts/IMFellEnglish-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Playfair Display Lining";
+      src: url("assets/fonts/PlayfairDisplayLining-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-600.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    html, body { margin: 0; background: #f6efe3; color: #6e1a2a; }
+    body {
+      box-sizing: border-box;
+      padding: 48px 56px 56px;
+      font-family: Montserrat, "Segoe UI", sans-serif;
+    }
+    .review {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .label {
+      margin: 0 0 16px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .cinzel-sample {
+      margin: 0;
+      font-family: Cinzel, Palatino, serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums;
+    }
+    .nums {
+      margin: 22px 0 0;
+      font-family: Cinzel, Palatino, serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+    }
+    .latin {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+    .eb { font-family: "EB Garamond", Palatino, serif; }
+    .cormorant { font-family: "Cormorant Garamond", Palatino, serif; }
+    .fell { font-family: "IM Fell English", Palatino, serif; }
+    .playfair { font-family: "Playfair Display Lining", Palatino, serif; }
+  </style>
+</head>
+<body>
+  <div class="review">
+    <section>
+      <p class="label">Cinzel</p>
+      <p class="cinzel-sample">Phase II · Propers</p>
+      <p class="nums">0 I II III IV</p>
+    </section>
+    <section>
+      <p class="label">EB Garamond</p>
+      <p class="latin eb">Pater noster, qui es in caelis, sanctificetur nomen tuum.</p>
+    </section>
+    <section>
+      <p class="label">Cormorant Garamond</p>
+      <p class="latin cormorant">Pater noster, qui es in caelis, sanctificetur nomen tuum.</p>
+    </section>
+    <section>
+      <p class="label">IM Fell English</p>
+      <p class="latin fell">Pater noster, qui es in caelis, sanctificetur nomen tuum.</p>
+    </section>
+    <section>
+      <p class="label">Playfair Display</p>
+      <p class="latin playfair">Pater noster, qui es in caelis, sanctificetur nomen tuum.</p>
+    </section>
+  </div>
+</body>
+</html>
