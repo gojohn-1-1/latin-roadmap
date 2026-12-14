@@ -1,22 +1,22 @@
 @font-face {
-  font-family: "Playfair Display Lining";
-  src: url("../assets/fonts/PlayfairDisplayLining-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Playfair Display Lining";
-  src: url("../assets/fonts/PlayfairDisplayLining-400i.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-500i.woff2") format("woff2");
+  font-weight: 500;
   font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Playfair Display Lining";
-  src: url("../assets/fonts/PlayfairDisplayLining-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
@@ -69,16 +69,17 @@
   --gold-deep: #8c6a28;
   --neon: #7fddff;
   --parchment: #f6efe3;
-  --cream: #fffcf6;
-  --missal: #fbf4e4;
+  --cream: #f8f2e6;
+  --missal: #f4ead8;
   --playing: #f8e7e3;
   --muted: #6a5c52;
   --rule: #d9cbb2;
   --ink: #2a181c;
   --bar: #8e4d5c;
-  --serif: "Playfair Display Lining", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Cinzel", "Palatino Linotype", Palatino, Georgia, serif;
+  --latin: "EB Garamond", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Montserrat", "Segoe UI", sans-serif;
-  --uncial: "Uncial Antiqua Lining", "Playfair Display Lining", serif;
+  --uncial: "Uncial Antiqua Lining", "Cinzel", Georgia, serif;
   --wrap: 68rem;
   color-scheme: light;
 }
@@ -211,6 +212,16 @@ h1, h2, h3, .kpi-value, .panel-value {
   font-family: var(--serif);
   font-weight: 700;
   font-variant-numeric: lining-nums;
+  font-synthesis: none;
+}
+
+h2, h3 { text-wrap: balance; }
+
+h1 cite, h2 cite, h3 cite {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 h1 {
@@ -343,13 +354,6 @@ p { margin: 0.75rem 0; }
   margin: 0.35rem 0 0;
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.cross {
-  font-family: "Joyce Symbols", serif;
-  color: var(--neon);
-  font-size: 0.95rem;
-  margin-right: 0.2rem;
 }
 
 .panels {
@@ -785,8 +789,9 @@ button[aria-pressed="true"] {
 .duo-unit label {
   display: block;
   margin: 0 0 0.4rem;
-  font-family: var(--serif);
-  font-size: 1rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
   line-height: 1.3;
 }
 .duo-unit input {
@@ -863,9 +868,9 @@ button[aria-pressed="true"] {
 
 .kicker-small {
   margin: 0;
-  color: var(--muted);
+  color: var(--primary);
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -958,7 +963,7 @@ th {
   text-transform: uppercase;
 }
 
-tbody tr:nth-child(even) { background: #f3ecdf; }
+tbody tr:nth-child(even) { background: #f1e6d4; }
 
 ul.tuft, ul.tuft ul { list-style: none; padding-left: 0; margin: 0.6rem 0; }
 ul.tuft ul { margin: 0.25rem 0 0.25rem 0.2rem; }
@@ -1031,7 +1036,7 @@ ol.seq li + li { margin-top: 0.4rem; }
   color: var(--primary);
   font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -1221,9 +1226,9 @@ ol.seq li + li { margin-top: 0.4rem; }
     content: attr(data-label);
     font-weight: 600;
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--primary);
   }
 }
 
@@ -1487,7 +1492,7 @@ body::before {
 }
 
 .ornament {
-  width: min(18.5rem, 88%);
+  width: min(24rem, 92%);
   aspect-ratio: 560 / 64;
   margin: 1.15rem auto 0.2rem;
   background: url("../assets/marks/laurel-divider.svg") center / contain no-repeat;
@@ -1495,7 +1500,7 @@ body::before {
 
 .ref-divider .ornament,
 .site-footer .ornament {
-  width: min(14.5rem, 76%);
+  width: min(20rem, 86%);
   margin: 0.1rem auto 0.55rem;
 }
 
@@ -1545,9 +1550,9 @@ body::before {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .now-card {
@@ -2096,8 +2101,14 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 }
 
 .prayer-card {
-  background: var(--missal);
-  padding: 0.8rem 0.95rem 0.95rem 1.05rem;
+  background-color: var(--missal);
+  background-image:
+    linear-gradient(rgba(110, 26, 42, 0.42), rgba(110, 26, 42, 0.42)),
+    linear-gradient(rgba(110, 26, 42, 0.28), rgba(110, 26, 42, 0.28));
+  background-size: 1px calc(100% - 1.55rem), 1px calc(100% - 1.55rem);
+  background-position: 0.82rem 0.78rem, 1.06rem 0.78rem;
+  background-repeat: no-repeat;
+  padding: 0.95rem 1.1rem 1.15rem 1.62rem;
   box-shadow:
     0 8px 18px rgba(65, 15, 24, 0.12),
     inset 3px 0 0 var(--primary),
@@ -2106,7 +2117,7 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 }
 
 .prayer-card.is-playing {
-  background: var(--playing);
+  background-color: var(--playing);
   box-shadow:
     0 8px 18px rgba(65, 15, 24, 0.12),
     inset 3px 0 0 var(--primary),
@@ -2117,13 +2128,10 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 .prayer-titles::before {
   content: "";
   display: block;
-  width: 0.72rem;
-  height: 0.82rem;
-  margin: 0.08rem 0 0.16rem;
-  background-color: var(--primary);
-  -webkit-mask: url("../assets/marks/liturgical-cross.svg") left center / contain no-repeat;
-  mask: url("../assets/marks/liturgical-cross.svg") left center / contain no-repeat;
-  mask-mode: alpha;
+  width: 1.7rem;
+  height: 2.08rem;
+  margin: 0 0 0.28rem;
+  background: url("../assets/marks/keys.svg") left center / contain no-repeat;
 }
 
 .prayer-head {
@@ -2172,14 +2180,30 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   line-height: 1.2;
 }
 
-.prayer-verse { margin: 0.7rem 0 0; }
+.prayer-verse { margin: 0.95rem 0 0; }
 
 .prayer-verse p {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.12rem;
-  line-height: 1.45;
+  font-family: var(--latin);
+  font-weight: 400;
+  font-size: 1.24rem;
+  line-height: 1.68;
   overflow-wrap: anywhere;
+}
+
+.prayer-verse p + p { margin-top: 0.48rem; }
+
+.prayer-card > .prayer-verse:first-of-type > p:first-child::first-letter {
+  font-family: "EB Garamond", Palatino, Georgia, serif;
+  font-weight: 600;
+  font-style: normal;
+  float: left;
+  font-size: 2.85em;
+  line-height: 0.78;
+  padding: 0.06em 0.16em 0.04em;
+  margin: 0.08em 0.18em 0.02em 0;
+  color: var(--primary);
+  border: 1px solid #b08d3b;
 }
 
 .prayer-en {
@@ -2195,9 +2219,9 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   gap: 0.4rem;
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--primary);
   list-style: none;
 }
 
@@ -2207,8 +2231,8 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   content: "";
   width: 0.4rem;
   height: 0.4rem;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
+  border-right: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
   transform: rotate(-45deg);
 }
 
@@ -2280,6 +2304,12 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 
 .scan-card p { margin: 0.45rem 0 0; }
 
+.scan-card p[lang="la"] {
+  font-family: var(--latin);
+  font-size: 1.18rem;
+  line-height: 1.65;
+}
+
 .scan-card .tuft,
 .scan-card .seq { margin-bottom: 0; }
 
@@ -2287,7 +2317,7 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   position: relative;
   background: var(--primary);
   color: #fff;
-  border-left: 4px solid var(--neon);
+  border-left: 4px solid var(--wheat);
   padding: 1rem 1.15rem 1.05rem 1.05rem;
   margin: 0.85rem 0 0.15rem;
 }
@@ -2310,7 +2340,7 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 
 .level-callout .dash-label {
   margin: 0;
-  color: var(--neon);
+  color: var(--wheat);
 }
 
 .level-callout p {
@@ -2320,13 +2350,13 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 
 .level-callout .level-mark { color: var(--wheat); }
 
-.level-callout a { color: var(--neon); }
+.level-callout a { color: var(--wheat); }
 
 @media (max-width: 720px) {
   .ref-strip { grid-template-columns: 1fr 1fr; }
   .level-pair { grid-template-columns: 1fr; }
-  .prayer-name { font-size: 1.22rem; }
-  .prayer-verse p { font-size: 1.05rem; }
+  .prayer-name { font-size: 1.15rem; }
+  .prayer-verse p { font-size: 1.14rem; }
 }
 
 button.play-btn[aria-pressed="true"] .icon-stop { display: block; }
@@ -2365,7 +2395,11 @@ tbody tr.is-playing:nth-child(even) {
   #tlm-vocab td .phrase-line { width: 100%; }
 }
 
-.phrase-ga { font-family: var(--serif); }
+.phrase-ga {
+  font-family: var(--latin);
+  font-size: 1.14rem;
+  line-height: 1.55;
+}
 
 .grammar-focus {
   margin: 0.65rem 0 0;
@@ -2378,18 +2412,18 @@ tbody tr.is-playing:nth-child(even) {
   margin-bottom: 0.15rem;
   font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .specimen-label {
-  margin: 0.8rem 0 0.2rem;
+  margin: 0.95rem 0 0.28rem;
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .glance {
@@ -2526,4 +2560,8 @@ tbody tr.is-playing:nth-child(even) {
     margin: 0 !important;
   }
   a { text-decoration: underline; }
+  .prayer-card > .prayer-verse:first-of-type > p:first-child::first-letter {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
 }
