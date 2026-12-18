@@ -16,9 +16,17 @@ Published at [https://gojohn-1-1.github.io/latin-roadmap/](https://gojohn-1-1.gi
 
 ## Brand
 
-Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft. The header brand row uses the white primary logo. The menu bar uses the white crest with a wheat bar beside the section name. Licenses are in `assets/fonts/`.
+The page follows the Joyce sister-sites design, with `irish-roadmap` as the reference build. The design layer is `css/design.css`, loaded after `css/styles.css`.
 
-The palette keeps the Joyce roles and is tuned for this page: liturgical crimson `#6E1A2A` (the header and the `theme-color`), oxblood `#410F18`, burnished gold `#E4C56A`, antique gold `#8C6A28` for engraved lines on parchment, powder neon `#7FDDFF` (the takeaway label and the today pin only), parchment `#F6EFE3`, cream `#FFFCF6`, and missal ivory `#FBF4E4` on the prayer and specimen cards. Muted text is `#6A5C52`. The only added ornaments are a Roman laurel wreath around the current-phase ring, laurel-and-cross dividers on the major section breaks and in the footer, a liturgical cross on each prayer and reading card, and the double hairline rules.
+Header: the menu button, the crossed keys of Saint Peter in gold, a thin rule and the current section on the left; on the right the white Joyce logo and “Latin Roadmap” in Cinzel Bold at 0.86 of the logo height, so its small capitals and stems match the “Joyce” lettering. Below 760px wide the site name is hidden and the logo stays. The menu opens from the left; on a touch screen a sideways swipe to the right from anywhere opens it and a swipe to the left closes it.
+
+Type: Cinzel (Roman inscriptional capitals) for the site name, the menu title and “The takeaway”. Playfair Display Lining for headings, figures and Latin text. Montserrat for body text and labels. Joyce Symbols supplies the list tuft. Licenses are in `assets/fonts/`.
+
+Ornaments, in `assets/ornaments/` and `assets/marks/keys.svg`, drawn for this site rather than traced: a Roman key-pattern band along the foot of the header and the top of the menu; a Chi-Rho in a ring at every section break; Alpha and Omega flanking the Chi-Rho at the last break; a small cross pattée inside each card at the top centre; the laurel wreath around the current-phase ring.
+
+Palette: liturgical crimson `#6E1A2A` (header, menu, `theme-color`), oxblood `#410F18`, burnished gold `#E4C56A` as the accent, antique gold `#8C6A28` as the ornament tone, parchment `#F6EFE3` page, cream `#FFFCF6` and missal ivory `#FBF4E4` cards, rule `#D9CBB2`, ink `#2A181C`, muted `#6A5C52`. Ornaments are antique gold on light grounds and burnished gold on crimson. Burnished gold on a light ground marks progress only (the phase ring and the playing line). Powder neon `#7FDDFF` marks today only.
+
+Cards: one style for every set-apart card (current phase, phase plans, takeaways, level notes, prayers, reading specimens): a 1px rule, square corners, no shadow, and the cross pattée inside at the top centre. Crimson cards take the same frame in gold.
 
 ## Audio
 

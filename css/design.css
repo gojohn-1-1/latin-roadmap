@@ -1,0 +1,295 @@
+/* Joyce sister-sites design layer. Loaded after styles.css.
+   Theme: crossed keys of St Peter, Cinzel display capitals, Roman key
+   pattern, Chi-Rho at section breaks, Alpha and Omega at the end, a small
+   cross pattée inside each card, the laurel wreath around the phase ring.
+   Colour rule: ornaments are antique gold (--gold-deep) on light grounds
+   and burnished gold (--wheat) on crimson. Burnished gold on a light
+   ground means progress only. Plain lines use --rule. */
+
+:root {
+  --track: #ece2cf;
+  --motif: 22px;
+}
+
+/* ---------- One header bar ---------- */
+.site-header.bar-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--primary);
+  color: var(--cream);
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 0;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+}
+.bar .menu-btn {
+  margin-left: -0.5rem;
+  width: auto;
+  min-width: 44px;
+  height: 44px;
+  gap: 0.6rem;
+  padding: 0 0.35rem 0 0.6rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--cream);
+}
+.bar .menu-btn:hover { color: var(--wheat); background: transparent; }
+.menu-word { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
+.bar-keys { display: block; height: 34px; width: auto; flex: 0 0 auto; }
+.bar .current-tab {
+  margin: 0;
+  min-width: 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 1px solid rgba(228, 197, 106, 0.6);
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 252, 246, 0.88);
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar a:focus-visible,
+.bar button:focus-visible { outline: 2px solid var(--wheat); outline-offset: 3px; }
+
+/* Wordmark: the Joyce logo, then "Latin Roadmap" in Cinzel Bold.
+   Cinzel's small capitals stand 0.61em tall, the logo's lower-case
+   letters stand 0.54 of its height, so the font size is 0.86 of the logo
+   height. At that size Cinzel Bold's stems match the logo's (measured).
+   The logo's letters sit on a line 0.71 of the way down, so the logo
+   drops by 0.29 of its height to share the text's baseline. */
+.bar .bar-brand {
+  --brand-h: 34px;
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  min-height: 44px;
+  font-size: var(--brand-h);
+  color: var(--cream);
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+.bar-logo {
+  display: block;
+  height: var(--brand-h);
+  width: auto;
+  position: relative;
+  top: calc(var(--brand-h) * 0.29);
+}
+.bar-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(var(--brand-h) * 0.86);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Live light-on-crimson text draws heavier than the logo image, so it
+     uses grayscale smoothing, which draws it a hair thinner. (A stroke in
+     the ground colour would thin it more, but Cinzel's overlapping
+     outlines then show seams inside the letters.) */
+}
+@media (max-width: 900px) { .bar .bar-brand { --brand-h: 28px; } }
+@media (max-width: 760px) { .bar-title { display: none; } }
+@media (max-width: 640px) {
+  .bar { min-height: 56px; gap: 0.6rem; }
+  .bar-keys { height: 28px; }
+  .bar .bar-brand { --brand-h: 26px; }
+  .menu-word { display: none; }
+  .bar .current-tab {
+    padding-left: 0.6rem;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cream);
+  }
+}
+
+/* Key-pattern band along the foot of the bar and atop the menu. */
+.bar-header::after,
+.drawer-top::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background: url("../assets/ornaments/meander-gold.svg") 0 50% / auto 12px repeat-x;
+  border-bottom: 1px solid rgba(228, 197, 106, 0.55);
+}
+.drawer-top { position: relative; padding-bottom: 1.1rem; margin-bottom: 0.4rem; }
+.drawer-top::after {
+  position: absolute;
+  left: -1.15rem;
+  right: -1.15rem;
+  bottom: 0;
+}
+.tab-block:first-child { border-top: 0; padding-top: 0.6rem; }
+.drawer-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Swipe to open or close the menu: while a finger drags it, the drawer
+   shows and the panel follows with no easing. */
+.drawer.is-dragging { visibility: visible; }
+.drawer.is-dragging .drawer-panel,
+.drawer.is-dragging .drawer-overlay { transition: none; }
+
+/* ---------- Section breaks: key band, Chi-Rho, key band ---------- */
+.rome-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(30rem, 100%);
+  margin: 2.5rem auto 1rem;
+}
+.div-band {
+  flex: 1 1 auto;
+  height: 12px;
+  background: url("../assets/ornaments/meander.svg") 0 50% / auto 12px repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.div-band.flip {
+  background-position: 100% 50%;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 45%);
+  mask-image: linear-gradient(to left, transparent, #000 45%);
+}
+.rome-divider .div-motif { height: 2.5rem; width: auto; flex: 0 0 auto; }
+.rome-divider .div-final { height: 2.4rem; width: auto; flex: 0 0 auto; }
+.rome-divider.final { margin: 3.5rem auto 1rem; }
+.ref-divider .rome-divider { margin-top: 0; }
+.rome-divider + .fold,
+.rome-divider + section { margin-top: 0.85rem; }
+.site-footer .rome-divider { margin-bottom: 0.75rem; }
+
+/* ---------- Progress: the wreath ring's arc is gold ---------- */
+.ring-track { stroke: var(--track); }
+.ring-arc { stroke: var(--wheat); stroke-linecap: round; }
+
+/* ---------- One card style ----------
+   A single rule line, square corners, no shadow, and a small cross
+   pattée inside the card at the top centre. Nothing sits above the
+   border. Crimson cards take the same frame in gold. */
+.takeaway,
+.level-callout,
+.now-card,
+.stop-panel,
+.prayer-card,
+.prayer-card.is-playing,
+.scan-card {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: none;
+  background-image: none;
+}
+.now-card,
+.stop-panel,
+.scan-card { background-color: var(--cream); }
+.prayer-card + .prayer-card,
+.scan-card + .scan-card { margin-top: 1rem; }
+.prayer-card { background-color: var(--missal); }
+.prayer-card.is-playing { background-color: var(--playing); border-color: var(--wheat); }
+
+.takeaway::after,
+.level-callout::after,
+.now-card::after,
+.stop-panel::after,
+.prayer-card::after,
+.scan-card::after {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: var(--motif);
+  height: var(--motif);
+  margin-left: calc(var(--motif) / -2);
+  background: url("../assets/ornaments/cross-small.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.takeaway::after,
+.level-callout::after { background-image: url("../assets/ornaments/cross-small-gold.svg"); }
+
+.takeaway,
+.level-callout {
+  border-color: rgba(228, 197, 106, 0.55);
+  border-left-width: 1px;
+}
+
+.takeaway,
+.level-callout,
+.now-card,
+.stop-panel,
+.prayer-card,
+.scan-card { padding-top: calc(0.7rem + var(--motif) + 0.65rem); }
+
+/* The old frames, stripes and per-card crosses give way to the one frame. */
+.takeaway::before,
+.level-callout::before,
+.now-card::before,
+.stop-panel::before { display: none; }
+.prayer-titles::before { display: none; }
+
+/* The crimson callouts speak in gold, not neon. */
+.level-callout .dash-label,
+.level-callout a { color: var(--wheat); }
+
+/* Overview: Up next and the week sit on the page, not in cards. */
+.dash-card#up-next,
+.week-tile {
+  background: transparent;
+  box-shadow: none;
+}
+#up-next { padding: 1.5rem 0 0; border-top: 1px solid var(--rule); border-radius: 0; }
+.week-tile { border-bottom: 1px dotted var(--rule); border-radius: 0; }
+
+/* ---------- Gold on light grounds is for progress only ---------- */
+.duo-block,
+.duo-unit { border-left-color: var(--gold-deep); }
+.phase-mark {
+  background: transparent;
+  color: var(--gold-deep);
+  box-shadow: inset 0 0 0 1px var(--gold-deep);
+}
+.strand-mark {
+  background: transparent;
+  color: var(--gold-deep);
+  box-shadow: inset 0 0 0 1px var(--gold-deep);
+}
+.ref-strip p { box-shadow: inset 0 2px 0 var(--gold-deep), inset 0 0 0 1px var(--rule); }
+
+/* The phase strip drops its engraved double hairlines: the key band and
+   the Chi-Rho are now the only ornaments. */
+.track a::before,
+.track a.is-now::before { display: none; }
+
+/* Mass in the week bar is a category colour, so it takes antique gold. */
+.w-mass,
+.w-abair { background: var(--gold-deep); --swatch: var(--gold-deep); }
+
+/* ---------- Print: frames only, no ornament ---------- */
+@media print {
+  .site-header.bar-header { position: static; }
+  .bar-header::after,
+  .rome-divider,
+  .takeaway::after,
+  .level-callout::after,
+  .now-card::after,
+  .stop-panel::after,
+  .prayer-card::after,
+  .scan-card::after { display: none; }
+}

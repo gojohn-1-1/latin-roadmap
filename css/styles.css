@@ -48,9 +48,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Uncial Antiqua Lining";
-  src: url("../assets/fonts/UncialAntiquaLining-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-700.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -78,7 +78,7 @@
   --bar: #8e4d5c;
   --serif: "Playfair Display Lining", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Montserrat", "Segoe UI", sans-serif;
-  --uncial: "Uncial Antiqua Lining", "Playfair Display Lining", serif;
+  --display: "Cinzel", "Playfair Display Lining", "Trajan Pro", serif;
   --wrap: 68rem;
   color-scheme: light;
 }
@@ -399,11 +399,11 @@ p { margin: 0.75rem 0; }
 
 .takeaway-label {
   margin: 0;
-  font-family: var(--uncial);
-  font-size: 1.15rem;
-  color: var(--neon);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  color: var(--wheat);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .takeaway p:last-child {
