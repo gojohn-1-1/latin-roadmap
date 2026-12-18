@@ -62,31 +62,41 @@
 .bar a:focus-visible,
 .bar button:focus-visible { outline: 2px solid var(--wheat); outline-offset: 3px; }
 
-/* Wordmark: the Joyce logo, then "Latin Roadmap" in Cinzel Bold.
-   Cinzel's small capitals stand 0.61em tall, the logo's lower-case
-   letters stand 0.54 of its height, so the font size is 0.86 of the logo
-   height. At that size Cinzel Bold's stems match the logo's (measured).
-   The logo's letters sit on a line 0.71 of the way down, so the logo
-   drops by 0.29 of its height to share the text's baseline. */
+/* Wordmark: the crest J from the Joyce logo, then "oyce Latin Roadmap"
+   in Cinzel Bold, so the whole name is in the site's Roman lettering.
+   The J is the logo itself, cropped to its first 1784 of 7163 units.
+   Cinzel's small capitals stand 0.61em tall and the logo's lower-case
+   letters stood 0.54 of its height, so the font size is 0.86 of the logo
+   height; at that size Cinzel Bold's stems match the logo's (measured).
+   The logo's letters sit on a line 0.71 of the way down, so the J drops
+   by 0.29 of its height to share the text's baseline. */
 .bar .bar-brand {
   --brand-h: 34px;
   margin-left: auto;
   display: flex;
   align-items: baseline;
-  gap: 0.28em;
   min-height: 44px;
   font-size: var(--brand-h);
   color: var(--cream);
   text-decoration: none;
   flex: 0 0 auto;
 }
-.bar-logo {
+.bar-j {
   display: block;
+  flex: 0 0 auto;
   height: var(--brand-h);
-  width: auto;
+  width: calc(var(--brand-h) * 1784 / 2108);
+  overflow: hidden;
   position: relative;
   top: calc(var(--brand-h) * 0.29);
 }
+.bar-j .bar-logo {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.bar-word,
 .bar-title {
   font-family: var(--display);
   font-weight: 700;
@@ -101,6 +111,8 @@
      the ground colour would thin it more, but Cinzel's overlapping
      outlines then show seams inside the letters.) */
 }
+.bar-word { margin-left: var(--j-gap, 0.02em); }
+.bar-title { margin-left: 0.32em; }
 @media (max-width: 900px) { .bar .bar-brand { --brand-h: 28px; } }
 @media (max-width: 760px) { .bar-title { display: none; } }
 @media (max-width: 640px) {
