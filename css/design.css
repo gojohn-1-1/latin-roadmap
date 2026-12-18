@@ -42,7 +42,7 @@
 }
 .bar .menu-btn:hover { color: var(--wheat); background: transparent; }
 .menu-word { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
-.bar-keys { display: block; height: 34px; width: auto; flex: 0 0 auto; }
+.bar-keys { display: block; height: 46px; width: auto; flex: 0 0 auto; }
 .bar .current-tab {
   margin: 0;
   min-width: 0;
@@ -117,7 +117,7 @@
 @media (max-width: 760px) { .bar-title { display: none; } }
 @media (max-width: 640px) {
   .bar { min-height: 56px; gap: 0.6rem; }
-  .bar-keys { height: 28px; }
+  .bar-keys { height: 38px; }
   .bar .bar-brand { --brand-h: 26px; }
   .menu-word { display: none; }
   .bar .current-tab {
@@ -181,7 +181,7 @@
   mask-image: linear-gradient(to left, transparent, #000 45%);
 }
 .rome-divider .div-motif { height: 2.5rem; width: auto; flex: 0 0 auto; }
-.rome-divider .div-final { height: 2.4rem; width: auto; flex: 0 0 auto; }
+.rome-divider .div-final { height: 4rem; width: auto; flex: 0 0 auto; }
 .rome-divider.final { margin: 3.5rem auto 1rem; }
 .ref-divider .rome-divider { margin-top: 0; }
 .rome-divider + .fold,
