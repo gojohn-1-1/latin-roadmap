@@ -1,0 +1,9 @@
+{
+  // Assets-only Worker already live as latin-roadmap.
+  // Keep the compatibility date that the current deployment uses.
+  "name": "latin-roadmap",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

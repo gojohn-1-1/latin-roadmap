@@ -1,0 +1,36 @@
+{
+  "name": "Latin Roadmap",
+  "short_name": "Latin Roadmap",
+  "description": "A Latin study plan from December 2026: the Traditional Latin Mass without a missal supplement, then the Vulgate and the Summa Theologiae.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#6e1a2a",
+  "theme_color": "#6e1a2a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
