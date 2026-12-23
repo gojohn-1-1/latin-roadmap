@@ -21,6 +21,9 @@
   color: var(--cream);
   padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 0;
+  /* Keep the crimson under the status bar and Dynamic Island on overscroll. */
+  box-shadow: 0 -100vh 0 0 var(--primary);
+  box-shadow: 0 -100dvh 0 0 var(--primary);
 }
 .bar {
   display: flex;
@@ -295,7 +298,7 @@
 
 /* ---------- Print: frames only, no ornament ---------- */
 @media print {
-  .site-header.bar-header { position: static; }
+  .site-header.bar-header { position: static; box-shadow: none; padding-top: 0; }
   .bar-header::after,
   .rome-divider,
   .takeaway::after,

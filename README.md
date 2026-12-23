@@ -12,7 +12,9 @@ Open `http://127.0.0.1:4173/`.
 
 ## Pages
 
-Published at [https://gojohn-1-1.github.io/latin-roadmap/](https://gojohn-1-1.github.io/latin-roadmap/). `.github/workflows/pages.yml` deploys on pushes to `main`. The Pages source is GitHub Actions.
+Published at [https://gojohn-1-1.github.io/latin-roadmap/](https://gojohn-1-1.github.io/latin-roadmap/). `.github/workflows/pages.yml` deploys on pushes to `main`. The Pages source is GitHub Actions. The live Cloudflare Worker is the assets-only `latin-roadmap` Worker; `wrangler.jsonc` serves the same static files from the repository root.
+
+Home Screen and PWA icons are opaque PNGs of the existing white crest on liturgical crimson `#6E1A2A`: `apple-touch-icon.png` (180×180), `icon-192.png`, and `icon-512.png`, with copies under `assets/icons/`. `manifest.webmanifest` lists the 192 and 512 icons as both `any` and `maskable`.
 
 ## Brand
 
