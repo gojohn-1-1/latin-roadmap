@@ -374,20 +374,6 @@
       if (on) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
-    var pin = $("today-pin");
-    if (pin) {
-      var start = phaseRange(R.phases[0]).start;
-      var end = phaseRange(R.phases[R.phases.length - 1]).end;
-      if (!start || !end || today < start) {
-        pin.hidden = true;
-      } else {
-        var span = calendarDays(start, end);
-        var soFar = calendarDays(start, today);
-        var frac = span ? Math.max(0, Math.min(1, soFar / span)) : 0;
-        pin.style.left = (frac * 100) + "%";
-        pin.hidden = false;
-      }
-    }
 
     var slot = $("next-slot");
     if (slot) {
